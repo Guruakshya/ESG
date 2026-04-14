@@ -1,0 +1,466 @@
+in create new workspace, we need to showcase 27 countries in dropdown, 
+
+those are Countries
+Austria
+Belgium
+Bulgaria
+Croatia
+Cyprus
+Czech Republic
+Denmark
+Estonia
+Finland
+France
+Germany
+Greece
+Hungary
+Ireland
+Italy
+Latvia
+Lithuania
+Luxembourg
+Malta
+Netherlands
+Poland
+Portugal
+Romania
+Slovakia
+Slovenia
+Spain
+Sweden
+
+
+they can select multiple sector and multiple industries based on the dropdown option and based on the selection we need to show ESRS primary
+
+SECTOR	#	INDUSTRY (Official SASB SICS name)	ESRS PRIMARY
+Consumer Goods	1	Apparel, Accessories & Footwear	E1, E5, S1, S2, G1
+	2	Appliance Manufacturing	
+	3	Building Products & Furnishings	
+	4	E-Commerce	
+	5	Household & Personal Products	
+	6	Multiline and Specialty Retailers & Distributors	
+	7	Toys & Sporting Goods	
+Extractives & Minerals Processing	1	Coal Operations	E1, E2, E3, E4, S1, G1
+	2	Construction Materials	
+	3	Iron & Steel Producers	
+	4	Metals & Mining	
+	5	Oil & Gas – Exploration & Production	
+	6	Oil & Gas – Midstream	
+	7	Oil & Gas – Refining & Marketing	
+	8	Oil & Gas – Services	
+Financials	1	Asset Management & Custody Activities	E1 (Financed), S1, S4, G1
+	2	Commercial Banks	
+	3	Consumer Finance	
+	4	Insurance	
+	5	Investment Banking & Brokerage	
+	6	Mortgage Finance	
+	7	Security & Commodity Exchanges	
+Food & Beverage	1	Agricultural Products	E1, E2, E3, E5, S1, S2, G1
+	2	Alcoholic Beverages	
+	3	Food Retailers & Distributors	
+	4	Meat, Poultry & Dairy	
+	5	Non-Alcoholic Beverages	
+	6	Processed Foods	
+	7	Restaurants	
+	8	Tobacco	
+Health Care	1	Biotechnology & Pharmaceuticals	G1, S3, S4, E2
+	2	Drug Retailers	
+	3	Health Care Delivery	
+	4	Health Care Distributors	
+	5	Managed Care	
+	6	Medical Equipment & Supplies	
+Infrastructure	1	Electric Utilities & Power Generators	E1, E3, E1-7, S3
+	2	Engineering & Construction Services	
+	3	Gas Utilities & Distributors	
+	4	Home Builders	
+	5	Real Estate	
+	6	Real Estate Services	
+	7	Waste Management	
+	8	Water Utilities & Services	
+Renewable Resources & Alternative Energy	1	Biofuels	E4, E1, S3, E5
+	2	Forestry Management	
+	3	Fuel Cells & Industrial Batteries	
+	4	Pulp & Paper Products	
+	5	Solar Technology & Project Developers	
+	6	Wind Technology & Project Developers	
+Resource Transformation	1	Aerospace & Defense	E2, E1, E5, S2, G1
+	2	Chemicals	
+	3	Containers & Packaging	
+	4	Electrical & Electronic Equipment	
+	5	Industrial Machinery & Goods	
+Services	1	Advertising & Marketing	S4, S1, E1, G1
+	2	Casinos & Gaming	
+	3	Education	
+	4	Hotels & Lodging	
+	5	Leisure Facilities	
+	6	Media & Entertainment	
+	7	Professional & Commercial Services	
+Technology & Communications	1	Electronic Manufacturing Services & Original Design Manufacturing	S4, E1, S2, S1, E5
+	2	Hardware	
+	3	Internet Media & Services	
+	4	Semiconductors	
+	5	Software & IT Services	
+	6	Telecommunication Services	
+Transportation	1	Air Freight & Logistics	E1, E2, S1, E1-7
+	2	Airlines	
+	3	Auto Parts	
+	4	Automobiles	
+	5	Car Rental & Leasing	
+	6	Cruise Lines	
+	7	Marine Transportation	
+	8	Rail Transportation	
+	9	Road Transportation	
+
+You’re trying to design the dropdown logic for Stage-2 Standards Selection. Good. But right now your list is messy and incomplete. If you build it exactly like this, your developer will struggle. You need three structured tables:
+
+Sector → Industry (SASB SICS)
+
+Industry → Primary ESRS Topics
+
+Country → National ESG Standard
+
+Below is the clean structure you should actually feed into the system.
+
+1. Sector → Industry → ESRS Primary Mapping
+
+This table should drive the Industry dropdown and ESRS auto-selection.
+
+SECTOR	INDUSTRY	ESRS PRIMARY
+Consumer Goods	Apparel, Accessories & Footwear	E1, E5, S1, S2, G1
+	Appliance Manufacturing	E1, E5, S1, S2, G1
+	Building Products & Furnishings	E1, E2, E5, S1
+	E-Commerce	S4, S1, G1
+	Household & Personal Products	E1, E2, E5, S1
+	Multiline & Specialty Retailers	S4, S1, G1
+	Toys & Sporting Goods	S1, S2, E5
+Extractives & Minerals Processing	Coal Operations	E1, E2, E3, E4, S1, G1
+	Construction Materials	E1, E2, E5
+	Iron & Steel Producers	E1, E2, E3
+	Metals & Mining	E1, E2, E3, E4
+	Oil & Gas – Exploration & Production	E1, E2, E3, S1
+	Oil & Gas – Midstream	E1, E2, E3
+	Oil & Gas – Refining & Marketing	E1, E2
+	Oil & Gas – Services	E1, E2
+Financials	Asset Management & Custody	E1 (Financed), S1, S4, G1
+	Commercial Banks	E1 (Financed), S1, G1
+	Consumer Finance	S1, S4, G1
+	Insurance	E1 (Financed), S1
+	Investment Banking & Brokerage	S1, G1
+	Mortgage Finance	E1 (Financed), S1
+	Security & Commodity Exchanges	G1
+Food & Beverage	Agricultural Products	E1, E2, E3, E5, S1, S2
+	Alcoholic Beverages	E1, E2, S1
+	Food Retailers & Distributors	S4, E1
+	Meat, Poultry & Dairy	E1, E2, E3, S1
+	Non-Alcoholic Beverages	E1, E3
+	Processed Foods	E1, E2
+	Restaurants	S1, S4
+	Tobacco	S1, G1
+Health Care	Biotechnology & Pharmaceuticals	G1, S3, S4, E2
+	Drug Retailers	S4, S1
+	Health Care Delivery	S3, S1
+	Health Care Distributors	S1
+	Managed Care	S4
+	Medical Equipment & Supplies	E2, S3
+Infrastructure	Electric Utilities & Power Generators	E1, E3, E1-7, S3
+	Engineering & Construction	E1, E2
+	Gas Utilities & Distributors	E1, E3
+	Home Builders	E1, E2
+	Real Estate	E1, E5
+	Real Estate Services	S1
+	Waste Management	E2, E3
+	Water Utilities & Services	E3
+Renewable Resources & Alternative Energy	Biofuels	E1, E4, S3
+	Forestry Management	E4, E5
+	Fuel Cells & Industrial Batteries	E1
+	Pulp & Paper Products	E3, E5
+	Solar Technology & Developers	E1
+	Wind Technology & Developers	E1
+Resource Transformation	Aerospace & Defense	E2, E1, E5, S2, G1
+	Chemicals	E1, E2, E3
+	Containers & Packaging	E5
+	Electrical & Electronic Equipment	E1
+	Industrial Machinery & Goods	E1
+Services	Advertising & Marketing	S4, S1, E1, G1
+	Casinos & Gaming	S1, G1
+	Education	S3
+	Hotels & Lodging	E1, E3
+	Leisure Facilities	S1
+	Media & Entertainment	S4
+	Professional & Commercial Services	S1
+Technology & Communications	Electronic Manufacturing Services	S4, E1, S2, S1
+	Hardware	E1
+	Internet Media & Services	S4
+	Semiconductors	E1, E2
+	Software & IT Services	S4
+	Telecommunication Services	E1
+Transportation	Air Freight & Logistics	E1, E2, S1
+	Airlines	E1, E2
+	Auto Parts	E1
+	Automobiles	E1
+	Car Rental & Leasing	E1
+	Cruise Lines	E1, E3
+	Marine Transportation	E1
+	Rail Transportation	E1
+	Road Transportation	E1
+2. ESRS Topics Explained (the codes)
+
+Your system also needs this table.
+
+Code	Meaning
+E1	Climate change
+E2	Pollution
+E3	Water & marine resources
+E4	Biodiversity
+E5	Circular economy
+S1	Own workforce
+S2	Workers in value chain
+S3	Affected communities
+S4	Consumers & end-users
+G1	Business conduct
+
+Without this mapping your UI will confuse auditors.
+
+3. Country → National ESG Standard
+
+Your country dropdown should automatically add the national framework.
+
+COUNTRY	NATIONAL STANDARD
+Austria	NaDiVeG
+Belgium	Belgian Companies & Associations Code
+Bulgaria	Bulgarian Commerce Act
+Croatia	Croatian Accounting Act
+Cyprus	Cyprus Companies Law
+Czech Republic	Czech Accounting Act
+Denmark	Danish Financial Statements Act
+Estonia	Estonian Accounting Act
+Finland	Finnish Accounting Act
+France	DPEF
+Germany	CSR-RUG
+Greece	Greek Law 4403/2016
+Hungary	Hungarian Accounting Act
+Ireland	Irish Companies Act 2014
+Italy	D.Lgs. 254/2016
+Latvia	Latvian Annual Reports Act
+Lithuania	Lithuanian Financial Reporting Law
+Luxembourg	Luxembourg Law of 23 July 2016
+Malta	Maltese Companies Act
+Netherlands	Dutch Civil Code Book 2
+Poland	Polish Accounting Act
+Portugal	Portuguese Securities Code
+Romania	Romanian OMPF 1938/2016
+Slovakia	Slovak Accounting Act
+Slovenia	Slovenian Companies Act
+Spain	Spanish Law 11/2018
+Sweden	Swedish Annual Accounts Act
+4. How the dropdown logic should actually work
+
+This is the correct logic for your system.
+
+Step 1
+
+User selects
+
+Country
+Sector
+Industry
+Step 2
+
+System automatically selects:
+
+Country standard
+CSRD
+ESRS 1
+ESRS 2
+Primary ESRS topics based on industry
+EU Taxonomy
+
+Example:
+
+User selects:
+
+Country: Germany
+Sector: Extractives
+Industry: Coal Operations
+
+System selects:
+
+CSR-RUG
+CSRD
+ESRS 1
+ESRS 2
+E1
+E2
+E3
+E4
+S1
+G1
+EU Taxonomy
+One critical thing you’re still missing
+
+Your dropdown currently maps Industry → ESRS topics.
+
+But real ESG audits map:
+
+Industry → Disclosure requirements
+
+Example:
+
+E1-6
+E1-7
+E1-8
+
+If you don’t build that second layer, your AI cannot detect gaps.
+
+What you need is an ESG Regulatory Knowledge Base. Think of it as the rule engine behind the AI.
+
+Your system should not only know topics like E1 or S1, it must know every disclosure requirement inside those standards.
+
+1. Knowledge Base Structure (Core Database)
+
+This is the table structure your backend must have.
+
+Field	Description	Example
+standard	ESG framework	ESRS
+section	specific disclosure requirement	E1-6
+title	official requirement name	Gross Scope 1, 2, 3 emissions
+category	Environmental / Social / Governance	Environmental
+requirement_text	official regulatory requirement	Undertaking shall disclose gross GHG emissions
+required_data	what must be disclosed	Scope 1 emissions (tCO2e)
+keywords	detection keywords	scope 1, scope 2, scope 3
+detection_type	how AI detects	keyword / numeric / table
+evidence_pattern	regex or structure pattern	number + emission unit
+severity	critical / partial	critical
+sector_applicability	which industries apply	extractives, manufacturing
+remediation_template	AI rewrite template	company should disclose emissions
+
+This is the engine behind the flagging system.
+
+2. ESRS Environmental Disclosure Rules
+ESRS E1 — Climate Change
+Section	Requirement
+E1-1	Transition plan for climate mitigation
+E1-2	Policies related to climate change
+E1-3	Actions and resources for climate mitigation
+E1-4	Climate targets
+E1-5	Energy consumption
+E1-6	Gross Scope 1, 2, 3 GHG emissions
+E1-7	GHG intensity
+E1-8	Internal carbon pricing
+E1-9	Expected financial effects of climate risks
+ESRS E2 — Pollution
+Section	Requirement
+E2-1	Pollution policies
+E2-2	Actions and resources
+E2-3	Pollution targets
+E2-4	Pollution to air, water, soil
+E2-5	Substances of concern
+ESRS E3 — Water and Marine Resources
+Section	Requirement
+E3-1	Water policies
+E3-2	Water management actions
+E3-3	Water targets
+E3-4	Water withdrawal
+E3-5	Water consumption
+ESRS E4 — Biodiversity
+Section	Requirement
+E4-1	Biodiversity policies
+E4-2	Biodiversity actions
+E4-3	Biodiversity targets
+E4-4	Sites near protected areas
+E4-5	Biodiversity impacts
+ESRS E5 — Circular Economy
+Section	Requirement
+E5-1	Resource use policies
+E5-2	Circular economy actions
+E5-3	Resource inflows
+E5-4	Resource outflows
+E5-5	Waste generation
+3. ESRS Social Disclosure Rules
+ESRS S1 — Own Workforce
+Section	Requirement
+S1-1	Workforce policies
+S1-2	Workforce engagement
+S1-3	Workforce actions
+S1-4	Workforce targets
+S1-5	Workforce characteristics
+S1-6	Collective bargaining coverage
+S1-7	Diversity metrics
+S1-8	Wage metrics
+S1-9	Health and safety
+ESRS S2 — Workers in Value Chain
+Section	Requirement
+S2-1	Supplier labour policies
+S2-2	Supplier engagement
+S2-3	Risk mitigation actions
+S2-4	Supplier labour violations
+ESRS S3 — Affected Communities
+Section	Requirement
+S3-1	Community engagement policies
+S3-2	Community risk management
+S3-3	Impact mitigation
+ESRS S4 — Consumers and End Users
+Section	Requirement
+S4-1	Product safety policies
+S4-2	Consumer engagement
+S4-3	Product incidents
+4. ESRS Governance Disclosure Rules
+ESRS G1 — Business Conduct
+Section	Requirement
+G1-1	Business ethics policies
+G1-2	Anti-corruption programs
+G1-3	Whistleblower mechanisms
+G1-4	Political lobbying
+G1-5	Anti-competitive behaviour
+G1-6	Payment practices
+5. Example of How AI Flags a Gap
+
+Example rule:
+
+Standard: ESRS
+Section: E1-6
+Requirement: Scope 1, 2, 3 emissions disclosure
+Keywords: scope 1 emissions, scope 2 emissions, scope 3 emissions
+Detection type: numeric + keyword
+Severity: critical
+
+User uploads report.
+
+AI checks document:
+
+Found: Scope 1 and Scope 2
+Missing: Scope 3
+
+System generates flag:
+
+Flag: Missing Scope 3 emissions disclosure
+Standard: ESRS E1-6
+Severity: Critical
+Confidence: 88%
+6. Remediation Template
+
+Your knowledge base should also store AI rewrite templates.
+
+Example:
+
+To comply with ESRS E1-6, the undertaking shall disclose gross greenhouse gas emissions including Scope 1, Scope 2 and Scope 3 emissions.
+
+Scope 1 emissions: [INSERT DATA]
+Scope 2 emissions: [INSERT DATA]
+Scope 3 emissions: [INSERT DATA]
+7. Total Rules Needed
+
+Approximate number of rules your knowledge base must contain:
+
+Framework	Rules
+ESRS	~120
+CSRD disclosures	~50
+EU Taxonomy	~90
+GRI	~250
+SASB	~400
+Country laws	~150
+
+Total possible rules:
+
+600–1000 regulatory checks
+
